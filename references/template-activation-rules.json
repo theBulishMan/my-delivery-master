@@ -1,0 +1,140 @@
+{
+  "version": "1.1.0",
+  "input": {
+    "route_result": ["A", "B", "C"],
+    "complexity": ["Lite", "Standard", "Strict"]
+  },
+  "baseline": {
+    "enforce_minimum_core_only": true,
+    "optional_blocks_triggered_by_rules": true
+  },
+  "rule_priority": [
+    "minimum_core_required",
+    "global_force_enable",
+    "route_or_complexity_auto_enable",
+    "template_local_condition",
+    "manual_optional_enable"
+  ],
+  "conflict_resolution": {
+    "global_force_overrides_local_condition": true,
+    "note": "If an extension is globally forced, local trigger condition is treated as satisfied."
+  },
+  "applicability_rules": {
+    "enabled_extensions_only": true,
+    "non_applicable_metrics_mark_as_na": true
+  },
+  "route_rules": {
+    "A": {
+      "recommended_extensions": [
+        "problem_contract_data_fields",
+        "delivery_output_result_extension"
+      ]
+    },
+    "B": {
+      "recommended_extensions": [
+        "slice_handoff_verification_and_dependencies"
+      ],
+      "conditional_extensions": [
+        {
+          "condition": "contains_api_or_ui",
+          "extension": "api_gui_quality_trigger"
+        }
+      ]
+    },
+    "C": {
+      "recommended_extensions": [
+        "problem_contract_data_fields",
+        "delivery_output_result_extension",
+        "slice_handoff_verification_and_dependencies"
+      ]
+    }
+  },
+  "complexity_rules": {
+    "Lite": {
+      "default_behavior": "minimum_core_only",
+      "auto_enable_extensions": []
+    },
+    "Standard": {
+      "auto_enable_extensions": [
+        "evidence_index_status_tracking",
+        "environment_survey_automation_for_route_b_c",
+        "step_verification_enforcement_for_route_b_c"
+      ]
+    },
+    "Strict": {
+      "auto_enable_extensions": [
+        "task_router_extension_block",
+        "step_verification_extension_block",
+        "delivery_output_reproducibility_section",
+        "dependency_isolation_strategy",
+        "packaging_validation_workflow"
+      ]
+    }
+  },
+  "override_rules": [
+    {
+      "condition": "user_requests_simplification",
+      "action": "downgrade_optional_extensions_only",
+      "must_keep": "minimum_core"
+    },
+    {
+      "condition": "high_risk_or_compliance_requirement",
+      "action": "upgrade_to_strict_extension_set"
+    },
+    {
+      "condition": "multi_env_or_dependency_conflict",
+      "action": "force_enable",
+      "extension": "dependency_isolation_strategy"
+    }
+  ],
+  "extension_catalog": [
+    {
+      "id": "problem_contract_data_fields",
+      "file": "references/problem-contract.md"
+    },
+    {
+      "id": "delivery_output_result_extension",
+      "file": "references/delivery-output-template.md"
+    },
+    {
+      "id": "slice_handoff_verification_and_dependencies",
+      "file": "references/slice-handoff-template.md"
+    },
+    {
+      "id": "api_gui_quality_trigger",
+      "file": "references/api-gui-quality-trigger.md"
+    },
+    {
+      "id": "evidence_index_status_tracking",
+      "file": "references/evidence-index-template.md"
+    },
+    {
+      "id": "environment_survey_automation_for_route_b_c",
+      "file": "references/environment-survey-automation.md"
+    },
+    {
+      "id": "step_verification_enforcement_for_route_b_c",
+      "file": "references/step-verification-enforcement.md"
+    },
+    {
+      "id": "task_router_extension_block",
+      "file": "references/task-router.md"
+    },
+    {
+      "id": "step_verification_extension_block",
+      "file": "references/step-verification-log-template.md"
+    },
+    {
+      "id": "delivery_output_reproducibility_section",
+      "file": "references/delivery-output-template.md"
+    },
+    {
+      "id": "dependency_isolation_strategy",
+      "file": "references/dependency-isolation-strategy.md"
+    },
+    {
+      "id": "packaging_validation_workflow",
+      "file": "references/packaging-validation-workflow.md"
+    }
+  ]
+}

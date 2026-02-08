@@ -1,0 +1,4 @@
+interface:
+  display_name: "我的项目交付大师"
+  short_description: "先做能力筛选与准入，再按阶段原子化执行和证据化验收的通用交付框架"
+  default_prompt: "使用此技能编排交付：先完成问题合同和任务路由，再做能力发现与技能准入冻结；将切片通过交接单派发给 superpowers 执行，并按证据门禁完成验收。"
